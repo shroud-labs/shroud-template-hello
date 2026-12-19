@@ -8,8 +8,8 @@ committed and opened as a pull request. CI must pass before anything is merged.
 
 ```
 composeApp/src/commonMain/kotlin/com/shroudlabs/hello/
-  App.kt                  theme + first screen
-  di/                     Koin: AppModule.kt (one module), KoinInit.kt
+  App.kt                  Koin + theme + first screen (the entry Shroud runs)
+  di/                     Koin: AppModule.kt (one module), started in App()
   designsystem/           HelloTheme and shared components
   data/                   repositories
   shroud/ShroudId.kt      Modifier.shroudId (do not edit)
@@ -20,7 +20,7 @@ composeApp/src/commonMain/kotlin/com/shroudlabs/hello/
     HomeScreen.kt         HomeRoute (gets the ViewModel) + HomeScreen (stateless)
     HomeContent.kt        the visible UI; previewed by Shroud's interpreter
 composeApp/src/androidMain, iosMain   platform entry points only
-androidApp/               Android application (MainActivity, Application)
+androidApp/               Android application (MainActivity only; start things in App())
 iosApp/                   Xcode project
 api/                      OpenAPI specs
 shroud.yaml               what Shroud previews; keep its paths in sync when moving files
@@ -76,5 +76,5 @@ until the subset grows. The subset version in `shroud.yaml` tells Shroud which i
 
 Give every composable call in a `*Content.kt` file a `Modifier.shroudId("<screen>/<name>")`, for example
 `shroudId("home/title")`. IDs are unique, lower case, and stable: never rename an existing ID, because
-Shroud uses it to know which element the user means by "this" or "here". `shroudId` does nothing in the
-built app.
+Shroud uses it to know which element the user means by "this" or "here". `shroudId` only adds a hidden
+semantics tag; it changes nothing visible in the built app.
