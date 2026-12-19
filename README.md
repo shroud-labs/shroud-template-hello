@@ -15,3 +15,7 @@ A Compose Multiplatform app for Android and iOS, made with [Shroud](https://gith
 - `iosApp/`: the Xcode project for iOS.
 - `api/`: OpenAPI specs for backends.
 - `shroud.yaml`: tells Shroud what to preview.
+
+## CI
+
+Pull requests must pass the `CI passed` check (Android + iOS build) before they can merge into `main`. Tester builds go to Firebase App Distribution and TestFlight once their secrets are set. See [`docs/CI.md`](docs/CI.md).
