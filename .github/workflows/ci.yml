@@ -1,7 +1,8 @@
 name: CI
 
 # Required check for every pull request. Branch protection requires the
-# "CI passed" job, so main only ever receives code that builds on Android and iOS.
+# "CI passed" job, so main only ever receives code that builds on Android and iOS
+# and contains no secrets.
 
 on:
   push:
@@ -17,6 +18,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Self-test the scanner
+        run: scripts/test-secret-scan.sh
+
+      # Every commit of the pull request, so a secret added and then removed
+      # in a later commit is still caught (the repo is public, history is too).
+      - name: Scan pull request commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/secret-scan.py --range "$BASE_SHA..$HEAD_SHA"
+
+      - name: Scan all tracked files
+        run: python3 scripts/secret-scan.py --all
+
   android:
     name: Android
     runs-on: ubuntu-latest
@@ -93,11 +118,12 @@ jobs:
   ci-passed:
     name: CI passed
     if: always()
-    needs: [android, ios]
+    needs: [secrets, android, ios]
     runs-on: ubuntu-latest
     steps:
       - name: Check all jobs succeeded
         run: |
-          echo "android=${{ needs.android.result }} ios=${{ needs.ios.result }}"
+          echo "secrets=${{ needs.secrets.result }} android=${{ needs.android.result }} ios=${{ needs.ios.result }}"
+          test "${{ needs.secrets.result }}" = "success"
           test "${{ needs.android.result }}" = "success"
           test "${{ needs.ios.result }}" = "success"

@@ -17,14 +17,33 @@ xcuserdata/
 DerivedData/
 iosApp/build/
 
-# Secrets: never commit (hardened in T3)
+# Secrets: never commit. This repository is public.
+# scripts/secret-scan.py (pre-commit hook + CI) also blocks these files and
+# secret-looking values, even if someone forces them past this list.
 local.properties
 .env
 .env.*
+!.env.example
+keystore.properties
+signing.properties
+secrets.properties
 *.keystore
 *.jks
 google-services.json
 GoogleService-Info.plist
+*service-account*.json
+*-adminsdk-*.json
+credentials.json
+client_secret*.json
 *.pem
+*.key
+*.p8
 *.p12
+*.pfx
+id_rsa*
+id_ecdsa*
+id_ed25519*
 *.mobileprovision
+*.provisionprofile
+.netrc
+.npmrc
