@@ -1,0 +1,30 @@
+# Gradle / build
+.gradle/
+build/
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+iosApp/build/
+
+# Secrets: never commit (hardened in T3)
+local.properties
+.env
+.env.*
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.p12
+*.mobileprovision
