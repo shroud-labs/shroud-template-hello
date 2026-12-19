@@ -19,7 +19,6 @@ fun StatsRoute(
     StatsScreen(uiState = uiState, contract = viewModel, modifier = modifier)
 }
 
-@Suppress("UnusedParameter")
 @Composable
 fun StatsScreen(
     uiState: StatsUiState,
@@ -29,8 +28,17 @@ fun StatsScreen(
     Surface(modifier = modifier.fillMaxSize()) {
         Box(modifier = Modifier.safeDrawingPadding()) {
             when (uiState) {
-                StatsUiState.Loading -> Unit
-                is StatsUiState.Loaded -> StatsContent(title = uiState.title)
+                StatsUiState.Loading -> StatsContent(isLoading = true)
+                StatsUiState.Error -> StatsContent(hasError = true, onRetryClick = contract::onRetryClick)
+                is StatsUiState.Loaded -> StatsContent(
+                    currentPrice = uiState.currentPrice,
+                    priceChange = uiState.priceChange,
+                    isPriceUp = uiState.isPriceUp,
+                    lowPrice = uiState.lowPrice,
+                    highPrice = uiState.highPrice,
+                    chartPoints = uiState.chartPoints,
+                    onRetryClick = contract::onRetryClick,
+                )
             }
         }
     }
