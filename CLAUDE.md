@@ -46,21 +46,30 @@ shroud.yaml               what Shroud previews; keep its paths in sync when movi
 9. Keep the code compiling for Android and iOS. Check with
    `./gradlew :androidApp:assembleDebug :composeApp:compileKotlinIosSimulatorArm64`.
 
-## Preview subset (version 0)
+## Preview subset (version 1)
 
 Shroud previews `*Content.kt` files with an interpreter, not a compiler. Code in those files must stay
 inside this subset, or the preview shows "Shroud can't preview this part" for the node. The entry
 named in `shroud.yaml` must be a parameterless `@Composable`.
 
-- Declarations: top-level `@Composable fun` (no `private`, no default parameter values) with typed
-  parameters; `val`/`var` locals; `var x by remember { mutableStateOf(...) }`.
-- Expressions: Int and String literals, string templates, `+ - * / %`, assignments (`=`, `+=`, `++`, ...),
-  lambdas.
-- Composables: `Column`, `Row`, `Text(text, modifier = ...)`, `Button(onClick = { ... }) { ... }`,
-  and the file's own `@Composable` functions.
-- Modifiers: `Modifier.padding(n.dp)`, `.fillMaxWidth()`, `.fillMaxSize()`, `.shroudId("...")`.
+- Declarations: top-level `@Composable fun` with typed parameters (String, Int, Boolean, lists, lambdas)
+  and default values; plain helper `fun`s; `data class` for UI models; `val`/`var` locals;
+  `var x by remember { mutableStateOf(...) }`.
+- Expressions: Int, String and Boolean literals, string templates, `+ - * / %`, comparisons,
+  `&& || !`, assignments (`=`, `+=`, `++`, ...), `if`/`when` (statement and expression), `for` over
+  lists and ranges, `while`, `listOf(...)`, data class properties, simple list/string helpers, lambdas.
+  No `null`, `try`, `return`, `object` or other classes.
+- Composables: `Column`, `Row`, `Box`, `Text`, `Button`, `OutlinedButton`, `TextButton`, `TextField`,
+  `OutlinedTextField`, `LazyColumn`/`LazyRow` with `items(...)`/`item { }`, `Image(painterResource(Res.drawable.x))`
+  (raster images only), `Spacer`, `Card`, `Scaffold`, `TopAppBar`, `MaterialTheme`, and the file's own
+  `@Composable` functions. Do not nest a lazy list inside another lazy list in the same direction.
+- Styling: `MaterialTheme.colorScheme.*`, `MaterialTheme.typography.*`, `Color(0xFF...)`, `Color.Red` etc.,
+  `FontWeight`, `TextAlign`, `Arrangement`, `Alignment`, `RoundedCornerShape`, `CircleShape`.
+- Modifiers: `padding`, `fillMaxWidth/Height/Size`, `size`, `width`, `height`, `background`, `clickable`,
+  `weight` (inside Row/Column), `.shroudId("...")`.
+- Effects: `LaunchedEffect(key) { ... }` with `delay(ms)` only.
 
-Anything else (styles, colors, images, lists, navigation, ViewModels) belongs in the non-previewed files
+Anything else (ViewModels, navigation, networking, other coroutines) belongs in the non-previewed files
 until the subset grows. The subset version in `shroud.yaml` tells Shroud which interpreter rules apply.
 
 ## Shroud IDs

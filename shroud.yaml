@@ -2,7 +2,7 @@
 version: 1
 
 # Interpreter subset the previewed files must stay inside (see CLAUDE.md, "Preview subset").
-subset: 0
+subset: 1
 
 # What Shroud's live preview renders: a file and a parameterless @Composable in it.
 preview:
