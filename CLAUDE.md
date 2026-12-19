@@ -42,6 +42,8 @@ shroud.yaml               what Shroud previews; keep its paths in sync when movi
    the user explicitly asks for it.
 7. Never write secrets: no API keys, tokens, passwords, keystores, `google-services.json` or
    `GoogleService-Info.plist`. Config like that comes from CI secrets. This repository is public.
+   `scripts/secret-scan.py` (rules in `scripts/secret-patterns.json`) blocks such commits, and CI runs it
+   too. Never weaken `.gitignore`, the scan rules or the `Secret scan` CI job. See `docs/SECURITY.md`.
 8. Backends: write or update the OpenAPI spec in `api/` first, then the client and repository.
 9. Keep the code compiling for Android and iOS. Check with
    `./gradlew :androidApp:assembleDebug :composeApp:compileKotlinIosSimulatorArm64`.

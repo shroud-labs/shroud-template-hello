@@ -4,7 +4,7 @@ Two GitHub Actions workflows live in `.github/workflows/`.
 
 | Workflow | Runs on | What it does |
 |---|---|---|
-| `ci.yml` (CI) | every pull request, pushes to `main`, manual | Android: debug + release build and lint (Ubuntu). iOS: links the Kotlin framework and builds the whole iOS app for the simulator with `xcodebuild`, unsigned (macOS). The `CI passed` job sums both up and is the required check. |
+| `ci.yml` (CI) | every pull request, pushes to `main`, manual | Secret scan: every PR commit and all tracked files ([`SECURITY.md`](SECURITY.md)). Android: debug + release build and lint (Ubuntu). iOS: links the Kotlin framework and builds the whole iOS app for the simulator with `xcodebuild`, unsigned (macOS). The `CI passed` job sums them up and is the required check. |
 | `distribute.yml` (Distribute tester builds) | pushes to `main`, manual | Android release APK to Firebase App Distribution, iOS archive to TestFlight. Each job runs only when its secrets are set; otherwise it is skipped with a notice. |
 
 ## Branch protection

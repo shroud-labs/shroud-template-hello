@@ -18,4 +18,9 @@ A Compose Multiplatform app for Android and iOS, made with [Shroud](https://gith
 
 ## CI
 
-Pull requests must pass the `CI passed` check (Android + iOS build) before they can merge into `main`. Tester builds go to Firebase App Distribution and TestFlight once their secrets are set. See [`docs/CI.md`](docs/CI.md).
+Pull requests must pass the `CI passed` check (secret scan, Android + iOS build) before they can merge into `main`. Tester builds go to Firebase App Distribution and TestFlight once their secrets are set. See [`docs/CI.md`](docs/CI.md).
+
+## Secrets
+
+This repository is public. Never commit keys, tokens, keystores or Firebase config. A secret scan runs in CI
+and, after `scripts/install-hooks.sh`, before every local commit. See [`docs/SECURITY.md`](docs/SECURITY.md).
