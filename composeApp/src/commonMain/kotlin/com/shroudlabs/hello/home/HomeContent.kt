@@ -14,7 +14,7 @@ import com.shroudlabs.hello.shroud.shroudId
 @Composable
 fun HomeContent(title: String) {
     Column(modifier = Modifier.fillMaxSize().padding(24.dp).shroudId("home/root")) {
-        Text(title, modifier = Modifier.shroudId("home/title"))
+        Text(title, color = androidx.compose.ui.graphics.Color(0xFF1565C0), modifier = Modifier.shroudId("home/title"))
     }
 }
 
