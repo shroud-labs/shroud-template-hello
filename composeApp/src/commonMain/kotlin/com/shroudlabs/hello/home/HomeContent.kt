@@ -22,3 +22,4 @@ fun HomeContent(title: String) {
 fun HomePreview() {
     HomeContent(title = "Hello, World!")
 }
+val brokenOnPurpose: Int = "not an int"
