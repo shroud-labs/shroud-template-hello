@@ -110,37 +110,69 @@ fun BitcoinPriceCard(
                 modifier = Modifier.shroudId("stats/bitcoin_change"),
             )
             Spacer(modifier = Modifier.height(16.dp).shroudId("stats/chart_spacing"))
-            Row(
-                modifier = Modifier.fillMaxWidth().height(160.dp).shroudId("stats/chart"),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-                verticalAlignment = Alignment.Bottom,
+            var peak = 0
+            for (point in chartPoints) {
+                if (point > peak) peak = point
+            }
+            val neon = if (isPriceUp) Color(0xFF39FF14) else Color(0xFFFF3B6B)
+            val dim = Color(0xFF8B949E)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF0B1020), RoundedCornerShape(12.dp))
+                    .padding(12.dp)
+                    .shroudId("stats/chart_panel"),
             ) {
-                for (i in 0 until chartPoints.size) {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height((8 + chartPoints[i] * 152 / 100).dp)
-                            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp))
-                            .shroudId("stats/chart_bar_$i"),
+                Text(
+                    "> btc --chart --mood=${if (isPriceUp) "hodl" else "panic"}",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold,
+                    color = neon,
+                    modifier = Modifier.shroudId("stats/chart_command"),
+                )
+                Spacer(modifier = Modifier.height(12.dp).shroudId("stats/chart_command_spacing"))
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(160.dp).shroudId("stats/chart"),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    for (i in 0 until chartPoints.size) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height((8 + chartPoints[i] * 152 / 100).dp)
+                                .background(
+                                    if (chartPoints[i] == peak) Color(0xFF00E5FF) else neon,
+                                    RoundedCornerShape(2.dp),
+                                )
+                                .shroudId("stats/chart_bar_$i"),
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp).shroudId("stats/chart_labels_spacing"))
+                Row(
+                    modifier = Modifier.fillMaxWidth().shroudId("stats/chart_labels"),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        "T-${chartPoints.size - 1} days",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = dim,
+                        modifier = Modifier.shroudId("stats/chart_start_label"),
+                    )
+                    Text(
+                        "NOW()",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = dim,
+                        modifier = Modifier.shroudId("stats/chart_end_label"),
                     )
                 }
-            }
-            Spacer(modifier = Modifier.height(8.dp).shroudId("stats/chart_labels_spacing"))
-            Row(
-                modifier = Modifier.fillMaxWidth().shroudId("stats/chart_labels"),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
+                Spacer(modifier = Modifier.height(8.dp).shroudId("stats/chart_joke_spacing"))
                 Text(
-                    "${chartPoints.size - 1} days ago",
+                    if (isPriceUp) "🚀 Number go up. Very scientific." else "📉 It's not a loss, it's a discount.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.shroudId("stats/chart_start_label"),
-                )
-                Text(
-                    "Today",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.shroudId("stats/chart_end_label"),
+                    color = Color(0xFF00E5FF),
+                    modifier = Modifier.shroudId("stats/chart_joke"),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp).shroudId("stats/range_spacing"))
