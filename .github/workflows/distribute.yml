@@ -36,6 +36,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ runner.temp }}/asc_key.p8
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
         run: |
           all_set() { for v in "$@"; do [ -n "${!v}" ] || { echo "missing: $v"; return 1; }; done; }
@@ -106,8 +107,6 @@ jobs:
     if: needs.secrets-check.outputs.testflight == 'true'
     runs-on: macos-26
     timeout-minutes: 60
-    env:
-      ASC_KEY_PATH: ${{ runner.temp }}/asc_key.p8
     steps:
       - uses: actions/checkout@v7
 
@@ -129,6 +128,7 @@ jobs:
       - name: Write the App Store Connect API key
         env:
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_KEY_PATH: ${{ runner.temp }}/asc_key.p8
         run: echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$ASC_KEY_PATH"
 
       # Automatic (cloud-managed) signing through the App Store Connect API key:
@@ -138,6 +138,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ runner.temp }}/asc_key.p8
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
           xcodebuild archive \
@@ -159,6 +160,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ runner.temp }}/asc_key.p8
         run: |
           plist="$RUNNER_TEMP/ExportOptions.plist"
           plutil -create xml1 "$plist"
