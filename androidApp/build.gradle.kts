@@ -15,7 +15,8 @@ android {
         applicationId = "com.shroudlabs.hello"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
+        // CI passes BUILD_NUMBER for tester builds so each upload is newer than the last.
+        versionCode = System.getenv("BUILD_NUMBER")?.toIntOrNull() ?: 1
         versionName = "1.0"
     }
 
@@ -28,8 +29,23 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Release signing comes only from CI environment variables (see docs/CI.md).
+    // Nothing secret is ever stored in this repo. Without them, release builds are unsigned.
+    val releaseKeystore = System.getenv("ANDROID_KEYSTORE_PATH")
+    if (releaseKeystore != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
