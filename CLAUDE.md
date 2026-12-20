@@ -41,8 +41,10 @@ shroud.yaml               the composable Shroud runs (App); keep its path in syn
 4. ViewModel methods are block-bodied and return `Unit`. Rethrow `CancellationException`; never show
    exception messages to the user.
 5. Koin constructor injection only. Register new classes in `di/AppModule.kt`.
-6. Versions in `gradle/libs.versions.toml` are pinned. Never change a version or add a dependency unless
-   the user explicitly asks for it.
+6. Versions in `gradle/libs.versions.toml` are pinned. Never change a version. The Shroud platform
+   libraries listed there (dates, saving data on the device, networking, ...) are already on the phone:
+   add one to `commonMain.dependencies` whenever a change needs it. Any other library only when the user
+   explicitly asks for it.
 7. Never write secrets: no API keys, tokens, passwords, keystores, `google-services.json` or
    `GoogleService-Info.plist`. Config like that comes from CI secrets. This repository is public.
 8. Backends: write or update the OpenAPI spec in `api/` first, then the client and repository.
@@ -54,8 +56,8 @@ shroud.yaml               the composable Shroud runs (App); keep its path in syn
 Shroud compiles the app on the phone with the same Kotlin compiler and libraries as the real build and
 runs `App()` (named in `shroud.yaml`) embedded. Any Kotlin and Compose code that builds for Android and iOS
 also runs in the preview, so use the normal Compose Multiplatform APIs (Material 3 components such as
-`Switch`, `Slider` or `CircularProgressIndicator`, ViewModels, navigation, coroutines). The libraries in
-`gradle/libs.versions.toml` are the ones the phone has; rule 6 still applies.
+`Switch`, `Slider` or `CircularProgressIndicator`, ViewModels, navigation, coroutines). The Shroud platform
+libraries in `gradle/libs.versions.toml` are the ones the phone has (rule 6).
 
 Keep `App()` a parameterless top-level `@Composable` that starts Koin itself: the preview runs it without
 the Android `Application` class or the iOS app's init.
