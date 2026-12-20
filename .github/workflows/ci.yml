@@ -2,6 +2,7 @@ name: CI
 
 # Required check for every pull request. Branch protection requires the
 # "CI passed" job, so main only ever receives code that builds on Android and iOS.
+# Shroud's "Create APK" starts this workflow by hand and links the android-apk artifact.
 
 on:
   push:
@@ -35,6 +36,14 @@ jobs:
 
       - name: Assemble debug and release
         run: ./gradlew :androidApp:assembleDebug :androidApp:assembleRelease --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-apk
+          path: androidApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Lint
         run: ./gradlew :androidApp:lintDebug --stacktrace
