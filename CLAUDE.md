@@ -25,6 +25,7 @@ androidApp/               Android application (MainActivity only; start things i
 iosApp/                   Xcode project
 api/                      OpenAPI specs
 shroud.yaml               the composable Shroud runs (App); keep its path in sync when moving App.kt
+.claude/skills/           how-to guides for agents (app-architecture: screens, state, DI, navigation)
 ```
 
 ## Rules
@@ -32,7 +33,8 @@ shroud.yaml               the composable Shroud runs (App); keep its path in syn
 1. Write shared code in `commonMain`. Platform source sets hold entry points only.
 2. Every screen `Foo` has `FooContract`, `FooUiState`, `FooViewModel`, `FooRoute` + `FooScreen`, and
    `FooContent`. User actions go through the contract: `FooContent` receives values and lambdas,
-   never the ViewModel.
+   never the ViewModel. The full pattern with examples (UiEvent, Koin, navigation, composable
+   rules) is in `.claude/skills/app-architecture/SKILL.md`.
 3. `FooUiState` is a sealed interface (`Loading`, `Loaded`, plus `Empty`/`Error` when needed).
    The ViewModel exposes one `uiState`: `combine` its sources, then
    `stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Loading)`.
