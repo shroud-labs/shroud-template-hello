@@ -19,6 +19,7 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 ktor = "3.6.2"
+androidx-datastore = "1.3.0"
 
 [libraries]
 # Shroud platform (see above). Unused entries are fine: they are what the app may add without a download.
@@ -44,6 +45,8 @@ ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "kto
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
 ktor-client-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "androidx-datastore" }
+androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore" }
 
 # App additions (iOS only, so Shroud never needs them on the phone). Same pinned versions as above.
 ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
