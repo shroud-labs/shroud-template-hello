@@ -6,8 +6,8 @@ subset: 1
 
 # What Shroud's live preview renders: a file and a parameterless @Composable in it.
 preview:
-  file: composeApp/src/commonMain/kotlin/com/shroudlabs/hello/home/HomeContent.kt
-  entry: HomePreview
+  file: composeApp/src/commonMain/kotlin/com/shroudlabs/hello/main/MainContent.kt
+  entry: MainPreview
 
 # OpenAPI specs for any backend this app talks to. Shroud generates preview fakes from them.
 api:

@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: CoinGecko (public, no key)
+  description: >
+    The small part of the free public CoinGecko API this app uses to show the bitcoin price graph
+    on the Stats tab. No API key is needed or stored.
+  version: "3"
+servers:
+  - url: https://api.coingecko.com/api/v3
+paths:
+  /coins/{id}/market_chart:
+    get:
+      operationId: getMarketChart
+      summary: Historical prices for a coin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: bitcoin
+        - name: vs_currency
+          in: query
+          required: true
+          schema:
+            type: string
+            example: usd
+        - name: days
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "30"
+        - name: interval
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [daily]
+      responses:
+        "200":
+          description: Prices over time, oldest first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketChart"
+components:
+  schemas:
+    MarketChart:
+      type: object
+      required: [prices]
+      properties:
+        prices:
+          description: Pairs of [unix time in milliseconds, price]
+          type: array
+          items:
+            $ref: "#/components/schemas/TimedValue"
+          example:
+            - [1735689600000, 93429.2]
+            - [1735776000000, 94591.8]
+            - [1735862400000, 96886.9]
+        market_caps:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimedValue"
+        total_volumes:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimedValue"
+    TimedValue:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        type: number

@@ -3,7 +3,7 @@ package com.shroudlabs.hello
 import androidx.compose.runtime.Composable
 import com.shroudlabs.hello.designsystem.HelloTheme
 import com.shroudlabs.hello.di.appModule
-import com.shroudlabs.hello.home.HomeRoute
+import com.shroudlabs.hello.main.MainRoute
 import org.koin.compose.KoinApplication
 import org.koin.dsl.koinConfiguration
 
@@ -13,7 +13,7 @@ import org.koin.dsl.koinConfiguration
 fun App() {
     KoinApplication(configuration = koinConfiguration { modules(appModule) }) {
         HelloTheme {
-            HomeRoute()
+            MainRoute()
         }
     }
 }
