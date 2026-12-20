@@ -14,7 +14,7 @@ A Compose Multiplatform app for Android and iOS, made with [Shroud](https://gith
 - `androidApp/`: the Android application.
 - `iosApp/`: the Xcode project for iOS.
 - `api/`: OpenAPI specs for backends.
-- `shroud.yaml`: tells Shroud what to preview.
+- `shroud.yaml`: tells Shroud which composable to run in its live preview.
 
 ## CI
 

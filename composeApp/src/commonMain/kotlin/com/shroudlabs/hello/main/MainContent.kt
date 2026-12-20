@@ -25,7 +25,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.shroudlabs.hello.shroud.shroudId
 
-// Shroud previews this file with its interpreter: keep it inside the subset in CLAUDE.md.
 // Tabs: 0 = Stats, 1 = Home (same as STATS_TAB and HOME_TAB in MainUiState.kt).
 
 @OptIn(ExperimentalMaterial3Api::class)
