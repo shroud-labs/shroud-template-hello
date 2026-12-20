@@ -23,8 +23,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.shroudlabs.hello.shroud.shroudId
 
-// Shroud previews this file with its interpreter: keep it inside the subset in CLAUDE.md.
-
 @Composable
 fun StatsContent(
     title: String = "Stats",
